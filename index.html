@@ -108,7 +108,7 @@
 
     .layout {
       display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       align-items: stretch;
       gap: 1.25rem;
       padding-block: 2rem 3rem;
@@ -159,7 +159,7 @@
     }
     .file-size { font-size: .8rem; color: var(--muted); }
     #presentation-status { margin-bottom: 0; }
-    #survey { grid-column: 2; grid-row: 1 / span 2; }
+    #presentation { grid-column: 1 / -1; }
     .survey-qr {
       display: inline-flex;
       padding: .48rem;
@@ -191,10 +191,9 @@
     .footer-inner p { margin: 0; }
     .footer-inner a { text-underline-offset: .2em; }
 
-    @media (max-width: 45rem) {
+    @media (max-width: 56rem) {
       .wrap { width: calc(100% - 2rem); }
       .layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-block: 1.25rem 2rem; }
-      #survey { grid-column: auto; grid-row: auto; }
       .header-inner { gap: 0 1rem; }
       nav ul { gap: 0 1rem; }
       .hero { padding-block: 2rem; }
@@ -211,6 +210,7 @@
         <ul>
           <li><a href="#presentation">発表資料</a></li>
           <li><a href="#exercise">制作演習</a></li>
+          <li><a href="#mini-apps">ミニアプリ</a></li>
           <li><a href="#survey">アンケート</a></li>
         </ul>
       </nav>
@@ -242,6 +242,16 @@
       <div class="actions">
         <a class="primary" href="files/3_AIでつくる身近な課題解決ビジネスWebサイト構築.pdf" target="_blank" rel="noopener">演習資料を開く（PDF） <span aria-hidden="true">↗</span></a>
         <span class="file-size">415 KB</span>
+      </div>
+    </section>
+
+    <section class="card exercise" id="mini-apps" aria-labelledby="mini-apps-title">
+      <p class="label">実習2</p>
+      <h2 id="mini-apps-title">AIでつくる！授業用ミニアプリ プロンプト集</h2>
+      <p>一問一答カードやタイマー付き小テストなど、授業用ミニアプリを作るためのプロンプト6種類。</p>
+      <div class="actions">
+        <a class="primary" href="files/classroom-mini-app-prompts.pdf" target="_blank" rel="noopener">プロンプト集を開く（PDF） <span aria-hidden="true">↗</span></a>
+        <span class="file-size">607 KB</span>
       </div>
     </section>
 
