@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="明石南の情報研修で使用する発表資料、演習ワークシート、参加者アンケートを掲載しています。">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#edf5fc">
+  <title>明石南 情報研修 配布資料</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #173752;
+      --muted: #466178;
+      --blue: #225f8c;
+      --blue-dark: #194c73;
+      --line: #cfdfec;
+      --background: #f5f9fc;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 1rem; }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--ink);
+      font: 1rem/1.7 system-ui, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+    }
+    a { color: var(--blue-dark); }
+    a:focus-visible, main:focus-visible {
+      outline: 3px solid #2478b4;
+      outline-offset: 4px;
+    }
+    [hidden] { display: none !important; }
+    .wrap { width: min(70rem, calc(100% - 4rem)); margin-inline: auto; }
+    .skip-link {
+      position: absolute;
+      z-index: 1;
+      top: .5rem;
+      left: .5rem;
+      transform: translateY(-200%);
+      padding: .6rem 1rem;
+      background: var(--white);
+    }
+    .skip-link:focus { transform: none; }
+
+    .site-header { background: #fbfdff; border-bottom: 1px solid var(--line); }
+    .header-inner {
+      display: flex;
+      min-height: 4rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem 1.25rem;
+      flex-wrap: wrap;
+      padding-block: .55rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .65rem;
+      color: var(--ink);
+      font-size: .95rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .brand::before {
+      content: "";
+      width: .7rem;
+      aspect-ratio: 1;
+      border: 2px solid #4781ad;
+      border-radius: 3px;
+      background: #dbeaf5;
+    }
+    nav ul {
+      display: flex;
+      gap: .15rem 1.35rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      font-size: .88rem;
+      font-weight: 650;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    nav a:hover, .brand:hover { text-decoration: underline; }
+
+    .hero {
+      padding-block: clamp(2.25rem, 6vw, 4.2rem);
+      background: linear-gradient(115deg, #e5f0fa, #f3f8fc);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero p { margin: 0 0 .5rem; color: var(--blue-dark); font-weight: 700; }
+    h1, h2, p { overflow-wrap: anywhere; }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 5vw, 3.45rem);
+      line-height: 1.24;
+      letter-spacing: .025em;
+    }
+    h1 span { display: inline-block; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      align-items: stretch;
+      gap: 1.25rem;
+      padding-block: 2rem 3rem;
+    }
+    .card {
+      min-width: 0;
+      padding: clamp(1.2rem, 3vw, 2rem);
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: var(--white);
+      box-shadow: 0 5px 16px #183b5808;
+    }
+    .exercise {
+      background: linear-gradient(130deg, #f3f9fe, #fff 85%);
+      border-color: #a9c9e2;
+    }
+    .card h2 { margin: 0 0 .6rem; font-size: clamp(1.2rem, 2.55vw, 1.57rem); line-height: 1.46; }
+    .card p { margin: 0 0 1rem; color: var(--muted); }
+    .card .label {
+      margin: 0 0 .45rem;
+      color: var(--blue-dark);
+      font-weight: 700;
+      font-size: .84rem;
+    }
+    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; }
+    .primary {
+      display: inline-flex;
+      min-height: 2.75rem;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
+      padding: .52rem .9rem;
+      border-radius: .5rem;
+      background: var(--blue);
+      color: var(--white);
+      font-weight: 700;
+      font-size: .9rem;
+      text-decoration: none;
+    }
+    .primary:hover { background: var(--blue-dark); }
+    .text-link {
+      display: inline-flex;
+      min-height: 2.75rem;
+      align-items: center;
+      font-weight: 650;
+      font-size: .88rem;
+      text-underline-offset: .2em;
+    }
+    .file-size { font-size: .8rem; color: var(--muted); }
+    #presentation-status { margin-bottom: 0; }
+    #survey { grid-column: 2; grid-row: 1 / span 2; }
+    .survey-qr {
+      display: inline-flex;
+      padding: .48rem;
+      margin-bottom: .85rem;
+      border: 1px solid var(--line);
+      border-radius: .65rem;
+      background: var(--white);
+    }
+    .survey-qr img { display: block; width: 10rem; max-width: 100%; height: auto; }
+    .card .survey-note { font-size: .9rem; }
+    .survey-url {
+      display: block;
+      width: fit-content;
+      margin-top: .65rem;
+      font-size: .81rem;
+      overflow-wrap: anywhere;
+      text-underline-offset: .2em;
+    }
+
+    footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+    .footer-inner {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .5rem 1rem;
+      padding-block: 1.15rem;
+    }
+    .footer-inner p { margin: 0; }
+    .footer-inner a { text-underline-offset: .2em; }
+
+    @media (max-width: 45rem) {
+      .wrap { width: calc(100% - 2rem); }
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-block: 1.25rem 2rem; }
+      #survey { grid-column: auto; grid-row: auto; }
+      .header-inner { gap: 0 1rem; }
+      nav ul { gap: 0 1rem; }
+      .hero { padding-block: 2rem; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#materials">配布資料へ移動</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">明石南 情報研修</a>
+      <nav aria-label="ページ内メニュー">
+        <ul>
+          <li><a href="#presentation">発表資料</a></li>
+          <li><a href="#exercise">制作演習</a></li>
+          <li><a href="#survey">アンケート</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="wrap">
+      <p>兵庫県立明石南高等学校</p>
+      <h1><span>明石南 情報研修</span> <span>配布資料</span></h1>
+    </div>
+  </div>
+
+  <main id="materials" class="wrap layout" tabindex="-1">
+    <section class="card" id="presentation" aria-labelledby="presentation-title">
+      <h2 id="presentation-title">当日の発表資料</h2>
+      <p id="presentation-status">発表資料は後日、このページに掲載します。</p>
+      <div class="actions" id="presentation-actions" hidden>
+        <a class="primary" id="pdf-open" href="files/presentation.pdf" target="_blank" rel="noopener" hidden>発表資料を開く（PDF） <span aria-hidden="true">↗</span></a>
+        <a class="text-link" id="pdf-save" href="files/presentation.pdf" download hidden>PDFを保存する</a>
+        <a class="primary" id="pptx-save" href="files/presentation.pptx" download hidden>PowerPointを保存する <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="card exercise" id="exercise" aria-labelledby="exercise-title">
+      <p class="label">制作演習</p>
+      <h2 id="exercise-title">AIでつくる！身近な課題解決ビジネスWebサイト制作</h2>
+      <p>困りごとの発見から事業提案、Webサイト制作・改善まで進めるワークシート。</p>
+      <div class="actions">
+        <a class="primary" href="files/3_AIでつくる身近な課題解決ビジネスWebサイト構築.pdf" target="_blank" rel="noopener">演習資料を開く（PDF） <span aria-hidden="true">↗</span></a>
+        <span class="file-size">415 KB</span>
+      </div>
+    </section>
+
+    <section class="card" id="survey" aria-labelledby="survey-title">
+      <p class="label">FEEDBACK / 約2分・全8問</p>
+      <h2 id="survey-title">参加者アンケート</h2>
+      <p>今回の体験や、ご自身の授業・評価で取り入れたいことをお聞かせください。</p>
+      <a class="survey-qr" href="https://forms.cloud.microsoft/r/ZSEHLBNcmN" target="_blank" rel="noopener" aria-label="参加者アンケートを開く"><img src="assets/survey-qr.png" width="160" height="160" alt="参加者アンケートのQRコード"></a>
+      <p class="survey-note">匿名で回答できます。スマートフォンではQRコードから、PCでは下のボタンからお進みください。</p>
+      <a class="primary" href="https://forms.cloud.microsoft/r/ZSEHLBNcmN" target="_blank" rel="noopener">アンケートに回答する <span aria-hidden="true">↗</span></a>
+      <a class="survey-url" href="https://forms.cloud.microsoft/r/ZSEHLBNcmN" target="_blank" rel="noopener">https://forms.cloud.microsoft/r/ZSEHLBNcmN</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <p>© 兵庫県立明石南高等学校 情報科 岡田義雄</p>
+      <a href="#top">ページの先頭へ <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <script>
+    const presentationActions = document.getElementById('presentation-actions');
+    const presentationStatus = document.getElementById('presentation-status');
+    const presentationFiles = [
+      ['pdf-open', 'pdf-save'],
+      ['pptx-save']
+    ];
+
+    async function showPresentationFile(linkIds) {
+      const links = linkIds.map(id => document.getElementById(id));
+      let response;
+      try {
+        response = await fetch(links[0].href, { method: 'HEAD' });
+      } catch {
+        return;
+      }
+      const contentType = response.headers.get('content-type') || '';
+      if (!response.ok || contentType.startsWith('text/html')) return;
+
+      for (const link of links) link.hidden = false;
+      presentationActions.hidden = false;
+      presentationStatus.hidden = true;
+    }
+
+    for (const linkIds of presentationFiles) showPresentationFile(linkIds);
+  </script>
+</body>
+</html>
