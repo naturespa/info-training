@@ -109,6 +109,10 @@
     .layout {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-areas:
+        "presentation presentation presentation"
+        "exercise mini-apps survey"
+        "learning learning survey";
       align-items: stretch;
       gap: 1.25rem;
       padding-block: 2rem 3rem;
@@ -159,7 +163,11 @@
     }
     .file-size { font-size: .8rem; color: var(--muted); }
     #presentation-status { margin-bottom: 0; }
-    #presentation { grid-column: 1 / -1; }
+    #presentation { grid-area: presentation; }
+    #exercise { grid-area: exercise; }
+    #mini-apps { grid-area: mini-apps; }
+    #learning { grid-area: learning; }
+    #survey { grid-area: survey; }
     .survey-qr {
       display: inline-flex;
       padding: .48rem;
@@ -193,7 +201,12 @@
 
     @media (max-width: 56rem) {
       .wrap { width: calc(100% - 2rem); }
-      .layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-block: 1.25rem 2rem; }
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "presentation" "exercise" "mini-apps" "learning" "survey";
+        gap: 1rem;
+        padding-block: 1.25rem 2rem;
+      }
       .header-inner { gap: 0 1rem; }
       nav ul { gap: 0 1rem; }
       .hero { padding-block: 2rem; }
@@ -209,8 +222,9 @@
       <nav aria-label="ページ内メニュー">
         <ul>
           <li><a href="#presentation">発表資料</a></li>
-          <li><a href="#exercise">制作演習</a></li>
-          <li><a href="#mini-apps">ミニアプリ</a></li>
+          <li><a href="#exercise">実習１</a></li>
+          <li><a href="#mini-apps">実習２</a></li>
+          <li><a href="#learning">学習用サイト</a></li>
           <li><a href="#survey">アンケート</a></li>
         </ul>
       </nav>
@@ -236,7 +250,7 @@
     </section>
 
     <section class="card exercise" id="exercise" aria-labelledby="exercise-title">
-      <p class="label">制作演習</p>
+      <p class="label">実習１</p>
       <h2 id="exercise-title">AIでつくる！身近な課題解決ビジネスWebサイト制作</h2>
       <p>困りごとの発見から事業提案、Webサイト制作・改善まで進めるワークシート。</p>
       <div class="actions">
@@ -246,12 +260,19 @@
     </section>
 
     <section class="card exercise" id="mini-apps" aria-labelledby="mini-apps-title">
-      <p class="label">実習2</p>
+      <p class="label">実習２</p>
       <h2 id="mini-apps-title">AIでつくる！授業用ミニアプリ プロンプト集</h2>
       <p>一問一答カードやタイマー付き小テストなど、授業用ミニアプリを作るためのプロンプト6種類。</p>
       <div class="actions">
         <a class="primary" href="files/classroom-mini-app-prompts.pdf" target="_blank" rel="noopener">プロンプト集を開く（PDF） <span aria-hidden="true">↗</span></a>
         <span class="file-size">607 KB</span>
+      </div>
+    </section>
+
+    <section class="card" id="learning" aria-labelledby="learning-title">
+      <h2 id="learning-title">情報Ⅰ　デジタル分野・データ活用分野　学習用サイト</h2>
+      <div class="actions">
+        <a class="primary" href="https://naturespa.github.io/info1_ddl_public/" target="_blank" rel="noopener">学習用サイトを開く <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
